@@ -55,3 +55,12 @@ services:
       ports:
         - 4200:4200
 ```
+
+Verifica che l'applicazione funzioni con il comando `docker compose up`
+
+Modifica l'app.component.html in modo da visualizzare un 
+`<h1>Hello world</h1>`
+
+[[https://user-images.githubusercontent.com/45386801/157493705-f69523a9-bedd-4167-a07b-acf2c20c731a.png | width = 200px]]
+
+
