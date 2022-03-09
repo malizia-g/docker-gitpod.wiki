@@ -63,4 +63,8 @@ Modifica l'app.component.html in modo da visualizzare un
 
 [[https://user-images.githubusercontent.com/45386801/157493705-f69523a9-bedd-4167-a07b-acf2c20c731a.png | width = 200px]]
 
+Assicurati di saper spiegare questa immagine
+
+![immagine_2022-03-09_181953](https://user-images.githubusercontent.com/45386801/157495793-5d5f2dd9-c1e8-46e5-a385-bae21ab373d9.png)
+
 
