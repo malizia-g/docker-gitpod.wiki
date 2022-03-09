@@ -65,6 +65,6 @@ Modifica l'app.component.html in modo da visualizzare un
 
 Assicurati di saper spiegare questa immagine
 
-![immagine_2022-03-09_181953](https://user-images.githubusercontent.com/45386801/157495793-5d5f2dd9-c1e8-46e5-a385-bae21ab373d9.png)
+[[https://user-images.githubusercontent.com/45386801/157495793-5d5f2dd9-c1e8-46e5-a385-bae21ab373d9.png | width=600px]]
 
 
