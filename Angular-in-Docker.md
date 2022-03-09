@@ -1,4 +1,4 @@
-# Angular in Docker
+# Creazione dell'app e del dockerfile
 
 Per prima cosa creiamo un progetto Angular come al solito chiamato client.
 Al progetto aggiungiamo un Dockerfile
@@ -31,11 +31,27 @@ Tutto molto bello, ma ora assicurati di saper spiegare il significato di questa 
 [[https://user-images.githubusercontent.com/45386801/157486007-1c37589c-36b2-4407-8fde-1f804351e5f9.png| width= 600px]]
 
 ## Docker-compose e Binded-Volume
-A questo punto ogni volta che modifichiamo un file dovremmo rifare una bild dell'imagine per riportare le modifiche nel container. Per evitare questa scocciatura, di solito si usa un binded-volume.
+A questo punto ogni volta che modifichiamo un file dovremmo rifare una build dell'immagine per riportare le modifiche nel container. Per evitare questa scocciatura, di solito si usa un binded-volume.
 In pratica condividiamo una porzione di disco tra la cartella sul sistema operativo che stiamo usando e il container.
 
 **Crea un file docker-compose.yml** fuori dal progetto client
 
 [[https://user-images.githubusercontent.com/45386801/157490152-2a0579c7-6280-4bc9-ab42-a634aae7bbf3.png |width=200px]]
 
-
+```YAML
+version: '3.7'
+services:
+  client:
+      build:
+        dockerfile: Dockerfile
+        context: ./client
+      volumes:
+        #In questo modo dico a docker di usare la cartella del container /app/node_modules come volume
+        #La cartella locale node_modules non verrà più copiata
+        - /app/node_modules 
+        #Qui mappa tutto il contenuto della cartella locale client nella cartella app dell'immagine
+        #Ricorda che la WORKDIR dell'immagine è la cartella app
+        - ./client:/app
+      ports:
+        - 4200:4200
+```
