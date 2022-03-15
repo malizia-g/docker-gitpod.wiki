@@ -49,6 +49,8 @@ mongo-server:
 ```
 Verifica che i tre servizi vengano avviati dal comando `**docker-compose up**`
 
+***
+
 # Vediamo se il DB è installato correttamente
 
 Per prima cosa apri un nuovo terminale con il comando `docker ps` scopri qual è l'id del container mongodb ed esegui il comando sh (apre un terminale) su quel container
@@ -74,3 +76,7 @@ Usa `show collections` per vedere l'elenco delle collections presenti e poi fai 
 
 ![immagine_2022-03-15_144731](https://user-images.githubusercontent.com/45386801/158391664-da1760d5-de70-4265-927c-e80b476967a1.png)
 
+
+***
+
+# Colleghiamo il Server Python al DB Mongo
