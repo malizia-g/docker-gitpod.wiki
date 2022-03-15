@@ -111,3 +111,38 @@ def get_stored_animals():
         if type(db)==MongoClient:
             db.close()
 ```
+
+***
+
+# Variabili d'ambiente
+Ora vogliamo evitare di inserire i dati sul db all'interno del nostro codice, ma passare i dati attraverso il docker compose come abbiamo fatto per il DB
+
+[[https://user-images.githubusercontent.com/45386801/158434792-1fcaaa82-8839-4642-8e64-56902183527d.png | width=300px]]
+
+Modifica il file docker-compose.yml come nell'immagine
+
+Aggiungi una nuova route al codice python (e importa anche il modulo os per accedere alle variabili)
+
+```python
+import os 
+....
+#Verifico di poter leggere le variabili d'ambiente impostate nel file docker-compose.yml
+@app.route('/environment')
+def env():
+    return jsonify(
+            {"env":[
+                {"MONGO_INITDB_DATABASE": os.environ["MONGO_INITDB_DATABASE"]},
+                {"MONGO_INITDB_ROOT_USERNAME": os.environ["MONGO_INITDB_DATABASE"]},
+                {"MONGO_INITDB_ROOT_PASSWORD": os.environ["MONGO_INITDB_ROOT_PASSWORD"]}
+            ]})
+```
+
+**Verifica di poter vedere accedere alle variabili d'ambiente** (Ovviamente questo è super insicuro, e in un progetto reale non andrebbe fatto)
+
+[[https://user-images.githubusercontent.com/45386801/158435550-36176530-e2a5-4a3a-a2fa-e79cd22aef74.png | width = 250 px]]
+
+
+
+
+ 
+
