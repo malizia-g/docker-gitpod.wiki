@@ -139,7 +139,7 @@ def env():
 
 **Verifica di poter vedere accedere alle variabili d'ambiente** (Ovviamente questo è super insicuro, e in un progetto reale non andrebbe fatto)
 
-[[https://user-images.githubusercontent.com/45386801/158435550-36176530-e2a5-4a3a-a2fa-e79cd22aef74.png | width = 250 px]]
+[[https://user-images.githubusercontent.com/45386801/158435550-36176530-e2a5-4a3a-a2fa-e79cd22aef74.png | width=250px]]
 
 
 
