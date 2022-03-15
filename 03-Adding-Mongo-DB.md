@@ -1,3 +1,56 @@
+# Creazione di un container MongoDB  
+
+Aggiungi una cartella mongo-server e al suo interno un file init-db.js
+
+[[https://user-images.githubusercontent.com/45386801/158393661-6b5e7188-d448-4430-a16e-ddba1426375f.png | width= 100px]]
+
+copia il contenuto del file **init-db.js**
+
+```javascript
+db = db.getSiblingDB("animal_db");
+db.animal_tb.drop();
+
+db.animal_tb.insertMany([
+    {
+        "id": 1,
+        "name": "Lion",
+        "type": "wild"
+    },
+    {
+        "id": 2,
+        "name": "Cow",
+        "type": "domestic"
+    },
+    {
+        "id": 3,
+        "name": "Tiger",
+        "type": "wild"
+    },
+]);
+```
+
+Il file serve a creare un piccolo DB per la nostra applicazione alla creazione del container
+
+Aggiungi al file docker-compose.yml un servizio mongo-server
+```yaml
+mongo-server:
+    image: mongo:latest     #Possiamo specificare 'immagine anche da qui senza usare un Dockerfile
+    hostname: test_mongodb  #cambia l'hostname da mongo-server a test_mongo
+    environment:            #setta alcune variabili d'ambiente
+      - MONGO_INITDB_DATABASE=animal_db
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=pass
+    volumes:
+      #Crea un nuovo bineded volume per il container di mongoDB (condividento il file init-db.js)
+      # https://stackoverflow.com/questions/42912755/how-to-create-a-db-for-mongodb-container-on-start-up
+      - ./mongo-server/init-db.js:/docker-entrypoint-initdb.d/init-db.js:ro    
+    ports:
+      - 27017:27017
+```
+Verifica che i tre servizi vengano avviati dal comando `**docker-compose up**`
+
+# Vediamo se il DB è installato correttamente
+
 Per prima cosa apri un nuovo terminale con il comando `docker ps` scopri qual è l'id del container mongodb ed esegui il comando sh (apre un terminale) su quel container
 `docker exec -it container_ID sh`
 ![immagine_2022-03-15_142809](https://user-images.githubusercontent.com/45386801/158387938-df9ed9f9-7739-4d5c-acf6-16eb585cd134.png)
@@ -10,3 +63,14 @@ A questo punto entriamo nella shell dei comandi di mongo db (se hia perso il fil
 `> mongo shell`
 
 [[https://user-images.githubusercontent.com/45386801/158390249-a4c751e4-7c83-4564-b2f9-af83001739aa.png | width= 200 ]]
+
+A questo punto autentichiamoci all'interno della mongo shell (**Nota**: usiamo le credenziali impostate nelle variabili d'ambiente nel file docker-compose.yml)
+
+[[https://user-images.githubusercontent.com/45386801/158390902-a15ec754-00cd-4aac-81d4-f28ba3546ab5.png | widht= 80px]] 
+
+Con il comando `use animal_db` collegati al db creato all'avvio del container
+
+Usa `show collections` per vedere l'elenco delle collections presenti e poi fai una find 
+
+![immagine_2022-03-15_144731](https://user-images.githubusercontent.com/45386801/158391664-da1760d5-de70-4265-927c-e80b476967a1.png)
+
