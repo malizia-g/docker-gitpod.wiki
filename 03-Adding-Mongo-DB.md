@@ -132,7 +132,7 @@ def env():
     return jsonify(
             {"env":[
                 {"MONGO_INITDB_DATABASE": os.environ["MONGO_INITDB_DATABASE"]},
-                {"MONGO_INITDB_ROOT_USERNAME": os.environ["MONGO_INITDB_DATABASE"]},
+                {"MONGO_INITDB_ROOT_USERNAME": os.environ["MONGO_INITDB_ROOT_USERNAME"]},
                 {"MONGO_INITDB_ROOT_PASSWORD": os.environ["MONGO_INITDB_ROOT_PASSWORD"]}
             ]})
 ```
@@ -140,6 +140,12 @@ def env():
 **Verifica di poter vedere accedere alle variabili d'ambiente** (Ovviamente questo è super insicuro, e in un progetto reale non andrebbe fatto)
 
 [[https://user-images.githubusercontent.com/45386801/158435550-36176530-e2a5-4a3a-a2fa-e79cd22aef74.png | width=250px]]
+
+## Esercizio
+
+Modifica il progetto python in modo che legga le configurazioni per MongoDB nelle variabili d'ambiente
+
+Se hai problemi [qui trovi il progetto python completo](https://gist.github.com/malizia-g/4db6394e70a3d6656f8d6937995ca06a)
 
 
 
