@@ -6,7 +6,7 @@ A questo punto vogliamo vedere anche sul client Angular le informazioni sugli an
 
 1. Il browser ottiene l'interfaccia della web app
 2. Il browser ottiene l'interfaccia
-3. Il l'interfaccia client chiede (attraverso il browser) i dati al server python
+3. Il l'interfaccia client chiede (attraverso il browse``r) i dati al server python
 4. Il server chiede i dati al DB
 5. Il db risponde con i dati
 6. Il server python ritorna i dati richiesi all'interfaccia client (sempre attraverso il browser)
@@ -20,3 +20,99 @@ Ora svolgi le seguenti operazioni
 3. Crea un nuovo servizio nell'app angular `ng g s animals`
 
 [[https://user-images.githubusercontent.com/45386801/158589253-797724b3-c66d-4863-b30e-9596d9b182ae.png | width = 500px]]
+
+Apri un terminale in gitpod nella cartella app e consenti anche a vscode di accedere al file appena creato
+(Ricorda che il file è stato creato dentro il container e per default non può essere modificato dall'esterno)
+
+![immagine_2022-03-16_141144](https://user-images.githubusercontent.com/45386801/158597358-7b0e29f4-adb9-48cc-9d27-30d7266c063c.png)
+
+
+Modifica il file **animal.service.ts** come segue:
+
+```typescript
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { environment } from 'src/environments/environment';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AnimalsService {
+
+  constructor(private http: HttpClient) { }
+
+  //Il metodo fa una chiamata Http al server
+  getAnimals() {
+    return this.http.get<VettAnimal>(environment.baseUrlServer + 'animals');
+  }
+}
+
+/*
+Definisco il tipo di dato che mi aspetto di ricevere dal server 
+"animals": [
+  {
+    "id": 1,
+    "name": "Lion",
+    "type": "wild"
+  },
+  ....
+  }
+]*/
+
+export interface VettAnimal {
+  [animals: string]: Animal[]
+}
+export interface Animal {
+  id: string;
+  name: string;
+  type: any;
+}
+
+```
+
+Modifica il file **environment/environment.ts** aggiungendo l'URL del tuo server
+D'ora in poi potremo usare la variabile environment.baseUrlServer per specificare l'URL del server (in modo da poterla riusare dove ci serve)
+
+```json
+export const environment = {
+  production: false,
+  baseUrlServer: 'TUO_SERVER_URL'
+};
+```
+
+
+Modifica il file app.component.ts come segue
+```typescript
+
+import { Component } from '@angular/core';
+import { AnimalsService } from './animals.service';
+import { Animal, VettAnimal } from './animals.service';
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  title = 'client';
+  data = new Array<Animal>();
+  //Mi faccio iniettare l'animal servce
+  constructor(private animalService : AnimalsService)
+  {
+    //Mi sottoscrivo al servizio
+    this.animalService.getAnimals().subscribe(
+      (data: VettAnimal)=>{this.data = data['animals']}
+    )
+  }
+}
+```
+Modifica il file **app.component.html** come segue
+
+```html
+<h1>hello world!</h1>
+<ul>
+    <li *ngFor = "let animal of data">
+        {{animal.id}} - {{animal.name}} - {{animal.type}}
+    </li>
+</ul>
+```
+
