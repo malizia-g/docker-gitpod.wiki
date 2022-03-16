@@ -5,7 +5,8 @@ A questo punto vogliamo vedere anche sul client Angular le informazioni sugli an
 [[https://user-images.githubusercontent.com/45386801/158592187-3bad7445-27a2-4659-9621-8af4e94f1f8b.png | width = 500px]]
 
 1. Il browser ottiene l'interfaccia della web app
-2. Il l'interfaccia client chiede (attraverso il browser) i dati al server python
+2. Il browser ottiene l'interfaccia
+3. Il l'interfaccia client chiede (attraverso il browser) i dati al server python
 4. Il server chiede i dati al DB
 5. Il db risponde con i dati
 6. Il server python ritorna i dati richiesi all'interfaccia client (sempre attraverso il browser)
