@@ -116,3 +116,5 @@ Modifica il file **app.component.html** come segue
 </ul>
 ```
 
+
+Se qualcosa non va trovi il codice completo [qui](https://github.com/malizia-g/docker-gitpod/tree/04-update-the-app)
