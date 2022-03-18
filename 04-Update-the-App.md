@@ -120,6 +120,8 @@ Verifica che tutto funzioni fino a qui
 
 ## Inviare nuovi dati al server
 
+Per prima cosa crea una form che possa raccogliere i dati dall'utente (nome dell'animale e tipo)
+**app.component.html**
 ```html
 <!--Crea una reactive form-->
 <section>
@@ -139,7 +141,7 @@ Verifica che tutto funzioni fino a qui
     </form>
 </section>
 ```
-
+**app.component.ts**
 ```typescript
 
   //Per la reactive form creo due proprietà che conterranno i valori delle caselle di testo
@@ -150,9 +152,76 @@ Verifica che tutto funzioni fino a qui
 
   onSubmit() {
     console.log("reactive form submitted");
-    console.log(this.form);
+    console.log(this.form.controls['name'].value);
+    console.log(this.form.controls['type'].value);
   }
 ```
 
-app.module
+**app.module.ts**
+
+```typescript
+imports: [
+    BrowserModule,
+    HttpClientModule,
+    ReactiveFormsModule //<-- aggiungi questo import
+  ],
+```
+
+## Inviare i dati al server
+aggiungi il seguente metodo al file **animal.service.ts**
+
+```typescript
+  httpOptions = {headers: new HttpHeaders({ 'Content-Type': 'application/json' })};
+  sendNewAnimal(animal : Animal) : Observable<Animal>
+  {
+    return this.http.post<Animal>(environment.baseUrlServer + 'newAnimal',animal,this.httpOptions)
+  }
+```
+
+Modificare come segue il metodo onSubmit dell'**app.component.ts**
+```typescript
+onSubmit() {
+    console.log("reactive form submitted");
+    console.log(this.form.controls['name'].value);
+    console.log(this.form.controls['type'].value);
+    let a : Animal = {
+      "id": '0',
+      "name":this.form.controls['name'].value,
+      "type": this.form.controls['type'].value
+    };
+
+    //Quando ricevo una risposta dal server aggiorno l'id dell'animale e lo invio al vettore data
+    this.animalService.sendNewAnimal(a).subscribe(
+      (data)=>{
+        console.log(data);
+        a.id = data['id'];
+        this.data.push(a);
+      }
+    )
+  }
+```
+
+aggiungere il seguente metodo al progetto python
+
+```python
+@app.route('/newAnimal', methods = ['POST'])
+def newAnimal():
+    db=""
+    db = get_db() #Ottengo l'istanza del DB
+    #Cerco l'id maggiore 
+    last_animal = db.animal_tb.find_one(sort=[("id", -1)])
+    #print(last_animal, flush=True) # In caso di test aggiungere Flush
+    #aggiorno l'id
+    request.json['id'] = int(last_animal['id']) + 1 
+    #inserisco la richiesta
+    x = db.animal_tb.insert_one(request.json)
+    #creo la risposta per il client
+    resp = app.response_class(
+        response= json.dumps({"id":request.json['id'], "name":request.json['id'], "type":request.json['type']}),
+        status=200,
+        mimetype='application/json'
+    )
+    return resp
+```
+
 Se qualcosa non va trovi il codice completo [qui](https://github.com/malizia-g/docker-gitpod/tree/04-update-the-app)
