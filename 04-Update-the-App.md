@@ -116,5 +116,43 @@ Modifica il file **app.component.html** come segue
 </ul>
 ```
 
+Verifica che tutto funzioni fino a qui
 
+## Inviare nuovi dati al server
+
+```html
+<!--Crea una reactive form-->
+<section>
+    <h1>Reactive Form Example:</h1>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <p>
+            <label>Animale Name</label>
+            <input type="text" formControlName="name">
+        </p>
+        <p>
+            <label>Animal Type</label>
+            <input type="text" formControlName="type">
+        </p>
+        <p>
+            <button type="submit">Submit</button>
+        </p>
+    </form>
+</section>
+```
+
+```typescript
+
+  //Per la reactive form creo due proprietà che conterranno i valori delle caselle di testo
+  form = new FormGroup({
+    "name": new FormControl(),
+    "type": new FormControl(),
+  });
+
+  onSubmit() {
+    console.log("reactive form submitted");
+    console.log(this.form);
+  }
+```
+
+app.module
 Se qualcosa non va trovi il codice completo [qui](https://github.com/malizia-g/docker-gitpod/tree/04-update-the-app)
