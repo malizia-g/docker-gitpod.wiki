@@ -5,7 +5,7 @@ Utilizzeremo Nginx per 'smistare' le richieste che il browser fa all'applicazion
 Tutte le richieste http 'standard' servono per ottenere l'interfaccia Anguar.
 Quelle che iniziano con /api saranno smistate al server python per ottenere dati.
 
-[[https://user-images.githubusercontent.com/45386801/159463143-356fab32-cfdc-4ea6-9b8a-e56a8b98ee02.png | width=300px]]
+[[https://user-images.githubusercontent.com/45386801/159463143-356fab32-cfdc-4ea6-9b8a-e56a8b98ee02.png | width=400px]]
 
 Crea una cartella `nginx`, al suo interno crea i seguenti file
 * default.conf
@@ -65,5 +65,36 @@ upstream api-server
     server api-server:5000;
 }
 ```
+**docker-compose.yml**
 [[https://user-images.githubusercontent.com/45386801/159517396-0299bca5-c2f5-4e58-afbd-0c6decab55f5.png | width = 300]]
+
+ora con docker-compose up, tutto dovrebbe funzionare come prima, ma cerchiamo di capire il giro delle chiamate. Per prima cosa controlla le porte aperte
+[[https://user-images.githubusercontent.com/45386801/159539776-447dde94-94d4-4df6-9b1f-46989c3a0be9.png | width = 400 ]]
+
+
+Tutte le chiamate devono essere fatte attraverso nginx (quindi rendi pubblica solo quella porta)
+
+[[https://user-images.githubusercontent.com/45386801/159540600-4b200768-1999-4abc-a162-b532975747b1.png]]
+
+Modifica il codice Angular in modo che anche l'applicazione web faccia chiamate a Nginx (come nell'immagine iniziale)
+
+[[https://user-images.githubusercontent.com/45386801/159463143-356fab32-cfdc-4ea6-9b8a-e56a8b98ee02.png | width=400px]]
+
+[[https://user-images.githubusercontent.com/45386801/159541146-1bd20a43-bcfd-44a7-862d-3d968298ffd6.png]]
+
+Apri un altro browser (ad esempio se usi chrome per gitpod apri edge).
+Verifica di non poter accedere direttamente al server python o al server Angular 
+[[https://user-images.githubusercontent.com/45386801/159542025-8b2b644b-f89c-468a-bf06-14d24d18db97.png]]
+
+In conclusione
+
+[[https://user-images.githubusercontent.com/45386801/159542592-e3198683-eff4-40ba-8599-866a2eaa8da6.png | width = 500 px]]
+
+
+
+
+
+
+
+
 
