@@ -90,6 +90,10 @@ In conclusione
 
 [[https://user-images.githubusercontent.com/45386801/159542592-e3198683-eff4-40ba-8599-866a2eaa8da6.png | width = 500 px]]
 
+Se qualcosa non va, trovi il codice completo per questa lezione [qui](https://github.com/malizia-g/docker-gitpod/tree/05-Nginx)
+
+
+
 
 
 
