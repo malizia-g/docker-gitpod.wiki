@@ -142,7 +142,7 @@ nutri(animal : Animal) : Observable<FoodData>
   }
 ```
 
-Nel file animal.component.ts
+Nel file animal.component.ts usiamo il metodo nutri alla pressione del bottone
 
 ```typescript
 export class AnimalComponent {
@@ -160,5 +160,11 @@ export class AnimalComponent {
   }
 }
 ```
+Infine nel file animal.component.html mostriamo il cibo dato ad ogni animale
 
+```html
+{{animal.id}} - {{animal.name}} - {{animal.type}} -
+<button (click)="nutri()">feed</button> -
+<span *ngIf="foodData != undefined">{{foodData.food_qty}} </span> kg of food today
+```
 
