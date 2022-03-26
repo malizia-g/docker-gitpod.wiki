@@ -122,5 +122,43 @@ Ecco una breve spiegazione di quello che hai fatto
 ![immagine_2022-03-26_110454](https://user-images.githubusercontent.com/45386801/160234688-c02aff84-f815-499f-b0ee-ad291fa23bf9.png)
 
 # Nutriamo gli animali
- 
+
+Per prima cosa crea un'interfaccia per ricevere la quantità di cibo ricevuta da ogni animale nella cartella models (chiama il file foodData.model.ts)
+
+```typescript
+export interface FoodData
+{
+    id : number;
+    food_qty: number;
+}
+```
+
+Nel file animal.service.ts aggiungi un metodo per inviare cibo agli animali
+
+```typescript
+nutri(animal : Animal) : Observable<FoodData>
+  {
+    return this.http.post<FoodData>(environment.baseUrlServer + 'api/feedAnimal', animal,this.httpOptions)
+  }
+```
+
+Nel file animal.component.ts
+
+```typescript
+export class AnimalComponent {
+
+  @Input() animal : Animal = undefined!
+  foodData : FoodData = undefined!
+  
+  constructor(private animalService : AnimalsService) { }
+
+  nutri()
+  {
+    this.animalService.nutri(this.animal).subscribe(
+      data=> this.foodData = data
+    )
+  }
+}
+```
+
 
