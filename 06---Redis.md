@@ -1,5 +1,11 @@
 # Redis 
 
+Ora vogliamo modificare l'applicazione in modo da poter segnare ogni volta a cui un animale viene dato da mangiare.
+Dato che gli animali digeriscono e dobbiamo nutrirli nuovamente, possiamo pensare di usare un DB come redis per salvare temporaneamente i dati su queste informazioni. 
+
+![immagine_2022-03-26_162103](https://user-images.githubusercontent.com/45386801/160246015-ca743e81-67f6-4237-9d43-50da097e7174.png)
+
+
 Per prima cosa crea un nuovo componente Angular, aprendo un nuovo terminale nel container client.
 Usa docker ps per trovare gli id attivi
 
