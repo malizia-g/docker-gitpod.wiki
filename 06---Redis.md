@@ -31,7 +31,7 @@ Nell'html visulaizza l'animale e il bottone per nutrirlo
 
 ```html
 {{animal.id}} - {{animal.name}} - {{animal.type}} 
-<button (click)="nutri()"]>nutri</button>
+<button (click)="nutri()">nutri</button>
 ```
 
 Infine modifica l'app.component.html in modo che usi il componente appena creato
