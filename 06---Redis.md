@@ -44,3 +44,81 @@ Infine modifica l'app.component.html in modo che usi il componente appena creato
 </ul>
 ```
 
+**Verifica che tutto funzioni come prima**
+
+## Aggiungere Redis Al dockerfile
+
+Aggiungiamo l'immagine di redis al docker file e creiamo le variabili d'ambiente per la connessione (modifica tutte le parti selezionate),
+[Qui trovi il docker-compose file completo](https://gist.github.com/malizia-g/fb021c2721a55aecf8d5952601f23a2d), sotto un'immagine con le modifiche approtate
+
+[[https://user-images.githubusercontent.com/45386801/160232777-5a40093d-0eeb-4b10-88da-3ced66919a84.png | witdh = 350]]
+
+
+# Connettere il server Python a redis
+
+Per prima cosa aggiungiamo redis ai requirements
+
+[[https://user-images.githubusercontent.com/45386801/160233540-02b290f5-3d4a-4314-955e-824ce5412d90.png | width = 150]]
+
+Crea i due seguenti metodi sul server python
+```python
+def get_redis(): #Ottengo un'stanza della libreria redis
+    return redis.Redis(host=os.environ["REDIS_HOST"], port=os.environ["REDIS_PORT"], db=0)
+
+@app.route('/feedAnimal', methods = ['POST'])
+def feedAnimal():
+    r = get_redis()
+    food_qty = r.incr(request.json['id'], 1)   #Incremeta la quantità di cibo fornita a un animale di una unità
+    #print(food_qty, flush=True) # In caso di test aggiungere Flush
+    resp = app.response_class(  #Creo una risposta da inviare al client come conferma
+        response= json.dumps({"id":request.json['id'], "food_qty":food_qty}),
+        status=200,
+        mimetype='application/json'
+    )
+    return resp
+```
+
+# Verifichiamo che tutto funzioni
+
+Esegui il comando `docker-compose up --build`
+
+Poi apri un nuovo terminale, scopri l'id del servizio redis e apri una bash su quel container
+
+`$ docker exec -it a7676649e9e9 bash`
+
+In seguito testiamo redis con la sua cli, inseriamo un valore e poi lo leggiamo
+
+```bash
+root@a7676649e9e9:/data# redis-cli
+127.0.0.1:6379> set mykey somevalue
+OK
+127.0.0.1:6379> get mykey
+"somevalue"
+127.0.0.1:6379> 
+```
+
+Ora controlliamo se il servizio python riesce a contattare il servizio redis
+
+* Apri una bash sul container python
+* Esegui un ping sull'host redis e verifica che funzioni
+
+```bash
+root@19e3c1341523:/app# ping redis
+PING redis (172.18.0.4) 56(84) bytes of data.
+64 bytes from docker-gitpod-redis-1.docker-gitpod_shared-network (172.18.0.4): icmp_seq=1 ttl=64 time=0.085 ms
+64 bytes from docker-gitpod-redis-1.docker-gitpod_shared-network (172.18.0.4): icmp_seq=2 ttl=64 time=0.064 ms
+64 bytes from docker-gitpod-redis-1.docker-gitpod_shared-network (172.18.0.4): icmp_seq=3 ttl=64 time=0.053 ms
+```
+
+* Esegui una HTTP POST attraverso [CURL](https://curl.se)
+
+`curl -X POST -H "Content-Type: application/json"  -d '{"id": "1"}' http://localhost:5000/feedAnimal`
+
+```bash
+root@19e3c1341523:/app# curl -X POST -H "Content-Type: application/json"  -d '{"id": "1"}' http://localhost:5000/feedAnimal
+{"food_qty": 3, "id": "1"}
+```
+Ecco una breve spiegazione di quello che hai fatto
+![immagine_2022-03-26_110454](https://user-images.githubusercontent.com/45386801/160234688-c02aff84-f815-499f-b0ee-ad291fa23bf9.png)
+ 
+
