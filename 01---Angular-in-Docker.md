@@ -15,7 +15,7 @@ WORKDIR '/app'
 COPY ./package.json ./   
 RUN npm install
 RUN npm i -g @angular/cli
-#A questo punto copia il restante contenuto della cartella
+#A questo punto copia il restante contenuto della cartella in cui si trova il docker file (.) nella working dierctory(.)
 COPY . .
 EXPOSE 4200
 CMD ["ng", "serve", "--host", "0.0.0.0", "--disable-host-check"]
@@ -26,7 +26,8 @@ e lanciamola `docker run -p 4200:4200 client`
 
 [[https://user-images.githubusercontent.com/45386801/157482444-1d8caf9d-f909-4fde-bc76-db56c6d648d8.png | width=600px]]
 
-Tutto molto bello, ma ora assicurati di saper spiegare il significato di questa immagine a un compagno (ovviamente l'immagine fa riferimento a quanto fatto sopra)
+Tutto molto bello, ma ora assicurati di saper spiegare il significato di questa immagine a un compagno (ovviamente l'immagine fa riferimento a quanto fatto sopra).
+### Riporta sul quaderno la spiegazione dell'immagine
 
 [[https://user-images.githubusercontent.com/45386801/157486007-1c37589c-36b2-4407-8fde-1f804351e5f9.png| width= 600px]]
 
@@ -64,6 +65,7 @@ Modifica l'app.component.html in modo da visualizzare un
 [[https://user-images.githubusercontent.com/45386801/157493705-f69523a9-bedd-4167-a07b-acf2c20c731a.png | width = 200px]]
 
 Assicurati di saper spiegare questa immagine
+### Riporta sul quaderno la spiegazione dell'immagine
 
 [[https://user-images.githubusercontent.com/45386801/157495793-5d5f2dd9-c1e8-46e5-a385-bae21ab373d9.png | width=600px]]
 
