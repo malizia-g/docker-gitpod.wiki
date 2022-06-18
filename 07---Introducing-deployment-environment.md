@@ -6,3 +6,11 @@ In questa sezione introdurremo alcune impostazioni per preparare il progetto all
 
 <img width="433" alt="image" src="https://user-images.githubusercontent.com/45386801/174430554-553b0c43-a01d-4d7d-87c1-0b9ad5588939.png">
 
+References:
+
+Implicit:
+https://event-driven.io/en/how_to_buid_and_push_docker_image_with_github_actions/
+
+
+Explicit:
+https://blog.codecentric.de/en/2021/03/github-container-registry/
