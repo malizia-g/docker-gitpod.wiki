@@ -6,6 +6,7 @@ In questa sezione introdurremo alcune impostazioni per preparare il progetto all
 
 Come si vede in figura il progetto avrà due configurazioni, una per lo sviluppo e una per la produzione. 
 Il nostro API-GATWAY è costituito da un'istanza di Nginx che ovviamente sarà raggiungibilie da un URL differente a seconda che si tratti di un'istanza in fase di sviluppo o un'istanza in fase di produzione.
+[Per pprofondire il concetto di API GATWAY](https://microservices.io/patterns/apigateway.html)
 
 ## Passare l'indirizzo dell'API-GATWAY dinamicamente
 Per automatizzare il processo di deploy è necessario iniettare l'indirizzo dell'API-GATWAY durante la fase di build [Qui per approfondire](https://indepth.dev/tutorials/angular/inject-environment-variables) .
@@ -63,6 +64,23 @@ A questo punto è necessario sostituire il server di sviluppo che avviamo con il
 
 <img width="398" alt="image" src="https://user-images.githubusercontent.com/45386801/174474757-47f40c71-379d-4fb4-9ffd-da7addf595b5.png">
 
+**Svolgi i seguenti passaggi**
+
+- Crea un file default.conf nella cartella client/nginx (crea la cartella nginx)
+
+<img width="179" alt="image" src="https://user-images.githubusercontent.com/45386801/174475289-80399d0a-386e-4e4c-9db1-3b7879a05cd9.png">
+
+```json
+server {
+  listen 4200;
+ 
+  location / {
+    root /usr/share/nginx/html;
+    index index.html index.htm;
+    try_files $uri $uri/ /index.html;
+  }
+}
+```
 
 TODO:
 - SISTEMARE LA TODO LIST
