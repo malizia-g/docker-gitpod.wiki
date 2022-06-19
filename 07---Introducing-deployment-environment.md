@@ -70,7 +70,7 @@ A questo punto è necessario sostituire il server di sviluppo che avviamo con il
 
 <img width="179" alt="image" src="https://user-images.githubusercontent.com/45386801/174475289-80399d0a-386e-4e4c-9db1-3b7879a05cd9.png">
 
-```json
+```javascript
 server {
   listen 4200;
  
