@@ -1,7 +1,15 @@
-07 - Introducing deployment environment
+# 07 - Introducing deployment environment
 
 In questa sezione introdurremo alcune impostazioni per preparare il progetto alla fase di deploy su un servizio cloud.
 <img width="467" alt="image" src="https://user-images.githubusercontent.com/45386801/174427945-e17f1022-2fac-4fb1-b8cb-eb42942d2a0f.png">
+Come si vede in figura il progetto avrà due configurazioni, una per lo sviluppo e una per la produzione. 
+Il nostro API-GATWAY è costituito da un'istanza di Nginx che ovviamente sarà raggiungibilie da un URL differente a seconda che si tratti di un'istanza in fase di sviluppo o un'istanza in fase di produzione.
+
+## Passare l'indirizzo dell'API-GATWAY dinamicamente
+Per automatizzare il processo di deploy è necessario iniettare l'indirizzo dell'API-GATWAY durante la fase di build [Qui per approfondire](https://indepth.dev/tutorials/angular/inject-environment-variables) .
+
+<img width="284" alt="image" src="https://user-images.githubusercontent.com/45386801/174472446-d8883cd4-114c-411f-b66b-ac1e063cb5c9.png">
+
 
 
 <img width="433" alt="image" src="https://user-images.githubusercontent.com/45386801/174430554-553b0c43-a01d-4d7d-87c1-0b9ad5588939.png">
