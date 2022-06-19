@@ -57,9 +57,11 @@ _Workspace url vs Nginx url_
 
 A questo punto dovrebbe funzionare tutto come prima, prova a eseguire un `docker compose --build`
 
-### 
+## Aggiungere una nuova istanza di Nginx come web server
 
-<img width="433" alt="image" src="https://user-images.githubusercontent.com/45386801/174430554-553b0c43-a01d-4d7d-87c1-0b9ad5588939.png">
+A questo punto è necessario sostituire il server di sviluppo che avviamo con il comando `ng serve` (che svolge un sacco di operazioni inutili in fase di produzione) con un web server adatto. Fortunatamente Nginx oltre a fungere da reverse-proxy, può essere configurato come webserver.
+
+<img width="398" alt="image" src="https://user-images.githubusercontent.com/45386801/174474757-47f40c71-379d-4fb4-9ffd-da7addf595b5.png">
 
 
 TODO:
