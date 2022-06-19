@@ -10,7 +10,16 @@ Per automatizzare il processo di deploy è necessario iniettare l'indirizzo dell
 
 <img width="284" alt="image" src="https://user-images.githubusercontent.com/45386801/174472446-d8883cd4-114c-411f-b66b-ac1e063cb5c9.png">
 
+Entra nella cartella del progetto client e verifica di possedere i diritti di scrittura sulla cartella node_modules
 
+TODO IMAGE
+
+In caso non avessi i permessi di scrittura aggiungi tutti i permessi [(Per approfondire)](https://www.multacom.com/faq/password_protection/file_permissions.htm#:~:text=777%20-%20all%20can%20read%2Fwrite,group%2Fothers%20can%20read%20only.)
+
+`sudo chmod -R 777 node_modules`
+Entra nella cartella client e installa la seguente estensione `ng add @ngx-env/builder`
+
+### 
 
 <img width="433" alt="image" src="https://user-images.githubusercontent.com/45386801/174430554-553b0c43-a01d-4d7d-87c1-0b9ad5588939.png">
 
