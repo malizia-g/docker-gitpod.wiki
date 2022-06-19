@@ -6,6 +6,12 @@ In questa sezione introdurremo alcune impostazioni per preparare il progetto all
 
 <img width="433" alt="image" src="https://user-images.githubusercontent.com/45386801/174430554-553b0c43-a01d-4d7d-87c1-0b9ad5588939.png">
 
+
+TODO:
+- SISTEMARE LA TODO LIST
+- AGGIUNGRE LA GESTIONE DELLE VARIABILI D'AMBIENTE
+- FIXARE IL FEED DEGLI ANIMALI CHE E' SPARITO (FORSE NON AVEVO COMMITTATO)
+
 References:
 
 Implicit:
