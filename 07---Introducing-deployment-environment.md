@@ -115,10 +115,9 @@ and run it `docker run -p 4200:4200 prod-client`
 
 Ovviamente l'applicazione non funzionerà perchè non abbiamo fornito le variabili d'ambiente
 
-- Crea un Dockerfile.prod per la produzione anche nella cartella server
+- Crea un Dockerfile.prod per la produzione anche nella cartella server e aggiornalo in modo che non usi più nodemon per avviare l'applicazione server (in realtà creare un'app python in produzione sarebbe un po' più complesso, ma possiamo farci andare bene il concetto).
 
 <img width="194" alt="image" src="https://user-images.githubusercontent.com/45386801/174599470-00a79911-3e0f-4499-8727-2a7a4474f264.png">
-
 
 ## Creiamo un docker-compose-prod.yml file per testare il progetto in configurazione deploy
 - Crea una copia del file docker-compose.yml e rinominalo come docker-compose.prod.yml
@@ -145,7 +144,6 @@ A questo punto testa l'intera applicazione e verifica che funzioni
 `docker compose -f docker-compose-prod.yml up`
 
 TODO:
-- SISTEMARE LA TODO LIST
 
 - FIXARE IL FEED DEGLI ANIMALI CHE E' SPARITO (FORSE NON AVEVO COMMITTATO)
 
