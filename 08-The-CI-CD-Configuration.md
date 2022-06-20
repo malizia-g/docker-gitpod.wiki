@@ -14,6 +14,91 @@ Il processo di CI-CD che cercheremo di mettere in atto è il seguente
 
 ## Creare la Git Hub Action
 
-Al fine di creare un'action, è sufficiente creare un file yml all'interno di una cartella chiamata .github/workflows, ad esempio 
+- Al fine di creare un'action, è sufficiente creare un file yml all'interno di una cartella chiamata .github/workflows, ad esempio 
 
 <img width="228" alt="image" src="https://user-images.githubusercontent.com/45386801/174632228-d5114a0e-74d4-4457-816b-db6d5194d7f2.png">
+
+- nel file yml copia il seguente codice (che verrà spiegato in seguito)
+
+```yaml
+name: Build and Publish
+
+on:
+  # run it on push to the default repository branch
+  push:
+    branches: [deploy]
+  # run it during pull request
+  pull_request:
+
+jobs:
+  # define job to build and publish docker image
+  build-and-push-docker-image:
+    name: Build Docker image and push to repositories
+    # run only when code is compiling and tests are passing
+    runs-on: ubuntu-latest
+
+    # steps to perform in job
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Login to Github Packages - ghcr.io
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GHCR_PAT }}  
+
+      # - name: Build the DockerImage (explicit)
+      #   run: |
+      #     docker build -f ./client/Dockerfile.prod -t ghcr.io/fmalizia/client:latest ./client
+      #     docker run ghcr.io/fmalizia/client:latest
+      #     docker push ghcr.io/fmalizia/client:latest
+     
+
+      #setup Docker build action
+      - name: Set up Docker Buildx
+        id: buildx
+        uses: docker/setup-buildx-action@v2
+
+     
+      
+      - name: Build image and push to Docker Hub and GitHub Container Registry
+        uses: docker/build-push-action@v3
+        with:
+          # relative path to the place where source code with Dockerfile is located
+          context: ./client
+          file: ./client/Dockerfile.prod
+          tags: ghcr.io/malizia-g/client-ci:latest
+          push: true
+         
+      #     # build on feature branches, push only on main branch
+      #     push: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: Image digest
+        run: echo ${{ steps.docker_build.outputs.digest }}
+```
+
+## Spiega del file yml a pezzi
+
+### Trigger dei jobs
+Per prima cosa si specifica il nome del workflow e si specifica quando lanciare l'esecuzione dei jobs successivi. In questo caso facendo un push su di un brach che si chiama deploy.
+Potremmo specificare anche altri tipi di eventi (ad esempio lanciare l'esecuzione su una pull request), ma in questo caso non facciamo altro.
+
+<img width="309" alt="image" src="https://user-images.githubusercontent.com/45386801/174635186-ac763c94-f4d4-4a24-a86b-222a1fa360b0.png">
+
+### Il primo (ed unico) job e il primo step
+
+Il job è definito build-and-push-docker-image, viene definito il nome e l'ambiente su cui dovranno girare gli step. (In questo caso verrà istanziata una macchina virtuale con ubuntu)
+<img width="330" alt="image" src="https://user-images.githubusercontent.com/45386801/174636793-0acde459-9897-4941-8747-e8b1cbf28ed9.png">
+
+
+
+
+
+
+## Creare un access token e salvarlo come encrypted secret
+https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token
+
+
+https://docs.github.com/en/actions/security-guides/encrypted-secrets
