@@ -136,6 +136,8 @@ client:
       - shared-network
 ```
 
+A questo punto testa l'intera applicazione e verifica che funzioni
+`docker compose -f docker-compose-prod.yml up`
 
 TODO:
 - SISTEMARE LA TODO LIST
