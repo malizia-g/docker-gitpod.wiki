@@ -90,10 +90,8 @@ Potremmo specificare anche altri tipi di eventi (ad esempio lanciare l'esecuzion
 ### Il primo (ed unico) job e il primo step
 
 Il job è definito build-and-push-docker-image, viene definito il nome e l'ambiente su cui dovranno girare gli step. (In questo caso verrà istanziata una macchina virtuale con ubuntu)
-<img width="330" alt="image" src="https://user-images.githubusercontent.com/45386801/174636793-0acde459-9897-4941-8747-e8b1cbf28ed9.png">
-
-
-
+Il primo step copia il contenuto del branch deploy dal repository all'interno della macchina virtuale (come se facessimo un clone del codice)
+<img width="312" alt="image" src="https://user-images.githubusercontent.com/45386801/174637707-e6327cd3-01f7-411c-b99e-589ec098e748.png">
 
 
 
