@@ -90,7 +90,7 @@ Esegui il comando `docker-compose up --build`
 
 Poi apri un nuovo terminale, scopri l'id del servizio redis e apri una bash su quel container
 
-`$ docker exec -it a7676649e9e9 bash`
+`$ docker exec -it YOUR_REDIS_CONTAINER_ID bash`
 
 In seguito testiamo redis con la sua cli, inseriamo un valore e poi lo leggiamo
 
@@ -105,7 +105,7 @@ OK
 
 Ora controlliamo se il servizio python riesce a contattare il servizio redis
 
-* Apri una bash sul container python
+* Apri una bash sul container python `docker exec -it YOUR_SERVER_API_CONTAINER_ID bash`
 * Esegui un ping sull'host redis e verifica che funzioni
 
 ```bash
