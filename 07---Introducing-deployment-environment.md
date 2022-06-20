@@ -80,9 +80,9 @@ server {
 }
 ```
 
-## Creazione di un Dockerfile per la Produzione
+## Creazione di due Dockerfile per la Produzione
 
-- A questo punto crea un Dockerfile che specifichi le configurazioni per il deploy.
+- A questo punto crea un Dockerfile nella cartella client che specifichi le configurazioni per il deploy.
 
 <img width="159" alt="image" src="https://user-images.githubusercontent.com/45386801/174570853-655cea20-d575-47ff-96d1-09a7d105bb83.png">
 
@@ -114,6 +114,11 @@ and run it `docker run -p 4200:4200 prod-client`
 <img width="499" alt="image" src="https://user-images.githubusercontent.com/45386801/174578557-93473f08-10a9-4326-bc2d-109360a949bf.png">
 
 Ovviamente l'applicazione non funzionerà perchè non abbiamo fornito le variabili d'ambiente
+
+- Crea un Dockerfile.prod per la produzione anche nella cartella server
+
+<img width="194" alt="image" src="https://user-images.githubusercontent.com/45386801/174599470-00a79911-3e0f-4499-8727-2a7a4474f264.png">
+
 
 ## Creiamo un docker-compose-prod.yml file per testare il progetto in configurazione deploy
 - Crea una copia del file docker-compose.yml e rinominalo come docker-compose.prod.yml
