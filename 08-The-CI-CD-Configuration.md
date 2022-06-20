@@ -7,7 +7,7 @@ Il processo di CI-CD che cercheremo di mettere in atto è il seguente
 
 1. Ogni volta che uno sviluppatore invia il codice a GitHub
 2. Viene triggerata una Action che effettua un build di tutte le immagini dei container 
-3. L'action invia automaticamente il tutto a un registro di container (in questo caso Git Hub Packages)
+3. L'action invia automaticamente il tutto a un registro di container (in questo caso Git Hub Packages - Container Registry )
 4. L'action dopo il push dice ad un cloud provider di scaricare le nuove immagini (4.1) e di metterle in produzione
 
 <img width="330" alt="image" src="https://user-images.githubusercontent.com/45386801/174629463-9d399032-dba8-4ff2-a0c1-c0a23c8f5a11.png">
@@ -90,9 +90,17 @@ Potremmo specificare anche altri tipi di eventi (ad esempio lanciare l'esecuzion
 ### Il primo (ed unico) job e il primo step
 
 Il job è definito build-and-push-docker-image, viene definito il nome e l'ambiente su cui dovranno girare gli step. (In questo caso verrà istanziata una macchina virtuale con ubuntu)
-Il primo step copia il contenuto del branch deploy dal repository all'interno della macchina virtuale (come se facessimo un clone del codice)
+Il primo step copia il contenuto del branch deploy dal repository all'interno della macchina virtuale (come se facessimo un clone del codice).
+Lo fa utilizzando un'Action messa a disposizione da Git Hub.
+
 <img width="312" alt="image" src="https://user-images.githubusercontent.com/45386801/174637707-e6327cd3-01f7-411c-b99e-589ec098e748.png">
 
+### Il secondo job
+
+Il secondo job effettua il login su Git Hub Packages (Contienr Registry) (ghcr.io)
+Per farlo recupera le credenziali dalle variabili d'ambiente messe a disposizione da Git Hub Action.
+
+<img width="291" alt="image" src="https://user-images.githubusercontent.com/45386801/174639015-d655f4bd-04b2-49c7-ab64-b1219b03b98a.png">
 
 
 ## Creare un access token e salvarlo come encrypted secret
