@@ -144,7 +144,7 @@ Nel file animal.service.ts aggiungi un metodo per inviare cibo agli animali
 ```typescript
 nutri(animal : Animal) : Observable<FoodData>
   {
-    return this.http.post<FoodData>(environment.baseUrlServer + 'api/feedAnimal', animal,this.httpOptions)
+    return this.http.post<FoodData>(environment.baseUrlServer + '/api/feedAnimal', animal,this.httpOptions)
   }
 ```
 
