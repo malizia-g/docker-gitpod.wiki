@@ -143,15 +143,3 @@ client:
 A questo punto testa l'intera applicazione e verifica che funzioni
 `docker compose -f docker-compose-prod.yml up`
 
-TODO:
-
-- FIXARE IL FEED DEGLI ANIMALI CHE E' SPARITO (FORSE NON AVEVO COMMITTATO)
-
-References:
-
-Implicit:
-https://event-driven.io/en/how_to_buid_and_push_docker_image_with_github_actions/
-
-
-Explicit:
-https://blog.codecentric.de/en/2021/03/github-container-registry/
