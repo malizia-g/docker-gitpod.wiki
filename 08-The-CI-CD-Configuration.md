@@ -100,6 +100,9 @@ Per farlo recupera le credenziali dalle variabili d'ambiente messe a disposizion
 
 <img width="291" alt="image" src="https://user-images.githubusercontent.com/45386801/174639015-d655f4bd-04b2-49c7-ab64-b1219b03b98a.png">
 
+### Il terzo e quarto job
+
+Il quarto job usa buildix per creare l'immagine del container. 
 
 ## Creare un access token e salvarlo come encrypted secret
 https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token
