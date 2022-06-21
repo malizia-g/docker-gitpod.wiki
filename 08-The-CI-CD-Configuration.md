@@ -149,3 +149,8 @@ Ricorda che il nostro progetto è costituito da 5 differenti container, ma abbia
 
 ### Esercizio 
 Prova ad aggiungere da solo/a il push del server python su ghcr.io
+
+Vai sul tuo profilo e verifica di aver caricato entrambi i packages
+
+<img width="476" alt="image" src="https://user-images.githubusercontent.com/45386801/174819976-36b42935-e026-4f56-b1f6-2e4fe5ead437.png">
+
