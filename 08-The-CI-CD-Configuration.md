@@ -109,7 +109,7 @@ Il quarto job è un'azione pubblica realizzata da Docker. Se volessimo esplicita
            docker push ghcr.io/malizia-g/client:latest    #Faccio un push del container su ghcr.io  
 ```
 
-**Nota **Il nome delle immagini segue al aseguente convenzione CONTAINER_REGISTRY/USER/IMAGE:VERSION
+**Nota ** Il nome delle immagini segue al aseguente convenzione CONTAINER_REGISTRY/USER/IMAGE:VERSION
 
 
 ## Creare un access token e salvarlo come encrypted secret
@@ -119,6 +119,6 @@ Se usassimo un altro container register (tipo docker hub) dovremmo creare il tok
 
 - A questi link le istruzioni per creare il secret token e salvarlo come variabile d'ambiente su git hub.
 
-**Importante **: Nell'esempio di workflow riportato sopra il nome dell'encrypted secret è GHCR_PAT quindi usa lo stesso nome
+**Importante ** : Nell'esempio di workflow riportato sopra il nome dell'encrypted secret è GHCR_PAT quindi usa lo stesso nome
 https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token
 https://docs.github.com/en/actions/security-guides/encrypted-secrets
