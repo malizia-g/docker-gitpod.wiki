@@ -47,14 +47,7 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.GHCR_PAT }}  
-
-      # - name: Build the DockerImage (explicit)
-      #   run: |
-      #     docker build -f ./client/Dockerfile.prod -t ghcr.io/fmalizia/client:latest ./client
-      #     docker run ghcr.io/fmalizia/client:latest
-      #     docker push ghcr.io/fmalizia/client:latest
-     
+          password: ${{ secrets.GHCR_PAT }}      
 
       #setup Docker build action
       - name: Set up Docker Buildx
@@ -102,13 +95,30 @@ Per farlo recupera le credenziali dalle variabili d'ambiente messe a disposizion
 
 ### Il terzo e quarto job
 
-Il quarto job usa buildix per creare l'immagine del container. 
+Il quarto job usa [Docker Buildix](https://docs.docker.com/buildx/working-with-buildx/) per creare l'immagine del container nella cartella client e inviarlo su ghcr.io. Quindi il terzo job serve solo a installare Docker Buildix.
 
 <img width="471" alt="image" src="https://user-images.githubusercontent.com/45386801/174800334-6d2ceba2-f181-428a-9593-12d18a7a5251.png">
 
+Il quarto job è un'azione pubblica realizzata da Docker. Se volessimo esplicitare quello che fa dovrebbe essere qualcosa del genere:
+
+```yaml
+   - name: Build the DockerImage (explicit)
+         run: |     #Il carattere pipe ci permette di scrivere comandi su più righe
+           docker build -f ./client/Dockerfile.prod -t ghcr.io/malizia-g/client:latest ./client     #Per prima cosa facciola build dell'immagine
+           docker run ghcr.io/malizia-g/client:latest     #Faccio una run per vedere se il build è andato a buon fine
+           docker push ghcr.io/malizia-g/client:latest    #Faccio un push del container su ghcr.io  
+```
+
+**Nota ** Il nome delle immagini segue al aseguente convenzione CONTAINER_REGISTRY/USER/IMAGE:VERSION
+
 
 ## Creare un access token e salvarlo come encrypted secret
+
+Prima di permettere alle Git Hub action di accedere a un container registry è necessario creare un access token su Git Hub. 
+Se usassimo un altro container register (tipo docker hub) dovremmo creare il token per quello specifico container registry.
+
+- A questi link le istruzioni per creare il secret token e salvarlo come variabile d'ambiente su git hub.
+
+**Importante ** : Nell'esempio di workflow riportato sopra il nome dell'encrypted secret è GHCR_PAT quindi usa lo stesso nome
 https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token
-
-
 https://docs.github.com/en/actions/security-guides/encrypted-secrets
