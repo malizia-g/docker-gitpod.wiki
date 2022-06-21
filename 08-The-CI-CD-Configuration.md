@@ -109,7 +109,7 @@ Il quarto job è un'azione pubblica realizzata da Docker. Se volessimo esplicita
            docker push ghcr.io/malizia-g/client:latest    #Faccio un push del container su ghcr.io  
 ```
 
-**Nota** 
+**Nota** :
 Il nome delle immagini segue al aseguente convenzione CONTAINER_REGISTRY/USER/IMAGE:VERSION
 
 
