@@ -26,7 +26,7 @@ name: Build and Publish
 on:
   # run it on push to the default repository branch
   push:
-    branches: [deploy]
+    branches: [ci-deploy]
   # run it during pull request
   pull_request:
 
@@ -73,7 +73,7 @@ jobs:
 ## Spiega del file yml a pezzi
 
 ### Trigger dei jobs
-Per prima cosa si specifica il nome del workflow e si specifica quando lanciare l'esecuzione dei jobs successivi. In questo caso facendo un push su di un brach che si chiama deploy.
+Per prima cosa si specifica il nome del workflow e si specifica quando lanciare l'esecuzione dei jobs successivi. In questo caso facendo un push su di un brach che si chiama ci-deploy.
 Potremmo specificare anche altri tipi di eventi (ad esempio lanciare l'esecuzione su una pull request), ma in questo caso non facciamo altro.
 
 <img width="309" alt="image" src="https://user-images.githubusercontent.com/45386801/174635186-ac763c94-f4d4-4a24-a86b-222a1fa360b0.png">
@@ -128,7 +128,7 @@ Se usassimo un altro container register (tipo docker hub) dovremmo creare il tok
 ### Fare un push sul branch di deploy
 A questo punto ( se hai creato il file del workflow, il codice token e l'encrypted secret)  puoi creare un nuovo branch e fare un push su di esso per lanciare l'action
 
-- git checkout -b deploy
+- git checkout -b ci-deploy [Usa -b solo se il branch non è già stato creato]
 - git add .
 - git commit -m "la mia prima action"
 - git push origin deploy
@@ -147,3 +147,5 @@ Ricorda che il nostro progetto è costituito da 5 differenti container, ma abbia
 
 <img width="322" alt="image" src="https://user-images.githubusercontent.com/45386801/174813347-893666d2-2951-4c18-a990-aca97a2f0311.png">
 
+### Esercizio 
+Prova ad aggiungere da solo/a il push del server python su ghcr.io
