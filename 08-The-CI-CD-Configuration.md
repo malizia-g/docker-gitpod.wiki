@@ -61,9 +61,7 @@ jobs:
         id: buildx
         uses: docker/setup-buildx-action@v2
 
-     
-      
-      - name: Build image and push to Docker Hub and GitHub Container Registry
+      - name: Build image and push to GitHub Container Registry
         uses: docker/build-push-action@v3
         with:
           # relative path to the place where source code with Dockerfile is located
