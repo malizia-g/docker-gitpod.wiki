@@ -126,7 +126,7 @@ Se usassimo un altro container register (tipo docker hub) dovremmo creare il tok
 * https://docs.github.com/en/actions/security-guides/encrypted-secrets
 
 ### Fare un push sul branch di deploy
-A questo punto puoi creare un nuovo branch e fare un push su di esso per lanciare l'action
+A questo punto ( se hai creato il file del workflow, il codice token e l'encrypted secret)  puoi creare un nuovo branch e fare un push su di esso per lanciare l'action
 
 - git checkout -b deploy
 - git add .
@@ -141,5 +141,9 @@ Inoltre entrando nell'azione puoi vedere il log di tutte le operazioni svolte
 
 <img width="378" alt="image" src="https://user-images.githubusercontent.com/45386801/174811369-91e3c4eb-dd3d-4ace-907e-adfaf64d43a1.png">
 
-
+## Facciamo una push di tutti gli altri moduli del nostro progetto
  
+Ricorda che il nostro progetto è costituito da 5 differenti container, ma abbiamo usato i container di Nginx(1), Redis(4), MongoDB(5) senza alcuna modifica. Per cui non ci resta che inviare su docker hub il container dell'applicazione Python (3)
+
+<img width="322" alt="image" src="https://user-images.githubusercontent.com/45386801/174813347-893666d2-2951-4c18-a990-aca97a2f0311.png">
+
