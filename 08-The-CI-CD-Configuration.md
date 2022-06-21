@@ -124,3 +124,22 @@ Se usassimo un altro container register (tipo docker hub) dovremmo creare il tok
 
 * https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token
 * https://docs.github.com/en/actions/security-guides/encrypted-secrets
+
+### Fare un push sul branch di deploy
+A questo punto puoi creare un nuovo branch e fare un push su di esso per lanciare l'action
+
+- git checkout -b deploy
+- git add .
+- git commit -m "la mia prima action"
+- git push origin deploy
+
+Nel tab Actions puoi verificare che l'azione sia andata a buon fine
+
+<img width="427" alt="image" src="https://user-images.githubusercontent.com/45386801/174811167-02f83093-fc8e-464a-b69a-8b2addb965be.png">
+
+Inoltre entrando nell'azione puoi vedere il log di tutte le operazioni svolte
+
+<img width="378" alt="image" src="https://user-images.githubusercontent.com/45386801/174811369-91e3c4eb-dd3d-4ace-907e-adfaf64d43a1.png">
+
+
+ 
