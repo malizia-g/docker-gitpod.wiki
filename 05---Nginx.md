@@ -52,8 +52,8 @@ server
 }
 ```
 
-
 Analizziamo la configurazione di nginx
+
 [[https://user-images.githubusercontent.com/45386801/159511318-5aab385a-5d23-4a18-bc73-69dd2d315af5.png | width = 700px]]
 
 NOTA:
@@ -66,27 +66,35 @@ upstream api-server
 }
 ```
 **docker-compose.yml**
+
 [[https://user-images.githubusercontent.com/45386801/159517396-0299bca5-c2f5-4e58-afbd-0c6decab55f5.png | width = 300]]
 
 ora con docker-compose up, tutto dovrebbe funzionare come prima, ma cerchiamo di capire il giro delle chiamate. Per prima cosa controlla le porte aperte
 [[https://user-images.githubusercontent.com/45386801/159539776-447dde94-94d4-4df6-9b1f-46989c3a0be9.png | width = 400 ]]
 
 
-Tutte le chiamate devono essere fatte attraverso nginx (quindi rendi pubblica solo quella porta)
+Tutte le chiamate ora possono essere fatte attraverso nginx, ma questo significa due cose
+1. Sono tutte chiamate allo stesso URL.
+2. Le chiamate da Nginx verso gli altri servizi sono all'interno di una rete locale.
 
-[[https://user-images.githubusercontent.com/45386801/159540600-4b200768-1999-4abc-a162-b532975747b1.png]]
+Questo semplifica notevolmente le cose: Prima di tutto non dobbiamo più esporre le porte dei nostri servizi.
 
-Modifica il codice Angular in modo che anche l'applicazione web faccia chiamate a Nginx (come nell'immagine iniziale)
+Secondo: Non dobbiamo più preoccuparci di chiamate cross origin, perchè sia l'interfaccia dell'applicazione che le chiamate asincrone al server python per il Browser sono chiamate allo stesso URL (quello di Nginx)
 
-[[https://user-images.githubusercontent.com/45386801/159463143-356fab32-cfdc-4ea6-9b8a-e56a8b98ee02.png | width=400px]]
+<img width="516" alt="image" src="https://user-images.githubusercontent.com/45386801/174982512-c8555990-85c9-4dc6-8357-eb6b027f33b6.png">
 
-[[https://user-images.githubusercontent.com/45386801/159541146-1bd20a43-bcfd-44a7-862d-3d968298ffd6.png]]
 
-Apri un altro browser (ad esempio se usi chrome per gitpod apri edge).
+- Aggiorna il file animal.service.ts come segue: Ora non dobbiamo più preoccuparci dell'URL del server Python perchè verrà raggiunto attraverso Nginx (che ha lo stesso indirizzo dell'app Angular)
+
+<img width="473" alt="image" src="https://user-images.githubusercontent.com/45386801/174983812-56666f3e-0ff9-4ab0-b8fe-38a2ba634d0c.png">
+
+- Avvia l'applicazione e verifica che funzioni. 
+- Apri un altro browser (ad esempio se usi Chrome per gitpod apri Edge).
+
 Verifica di non poter accedere direttamente al server python o al server Angular 
 [[https://user-images.githubusercontent.com/45386801/159542025-8b2b644b-f89c-468a-bf06-14d24d18db97.png]]
 
-In conclusione
+### In conclusione
 
 [[https://user-images.githubusercontent.com/45386801/159542592-e3198683-eff4-40ba-8599-866a2eaa8da6.png | width = 500 px]]
 
