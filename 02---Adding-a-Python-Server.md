@@ -2,7 +2,7 @@
 
 Ora creiamo una cartella server per il nostro progetto python
 
-Nella cartella server crea i seguenti 3 file
+Crea una cartella server e al suo interno crea i seguenti 3 file
 
 [[https://user-images.githubusercontent.com/45386801/158024311-904aa354-e905-42b8-91d1-4580744ed5cf.png | width = 150px]]
 
@@ -63,7 +63,7 @@ CMD [ "python", "./app.py" ]
 
 ***
 
-# Modificare l'applicazione python senza dover rilanciare ogni volta il containe
+# Modificare l'applicazione python senza dover rilanciare ogni volta il container
 Ora volgiamo poter lavorare sul codice python proprio come facciamo con angualr, in modo che l'applicazione venga riavviata a ogni modifica.
 Per questo possiamo usare nodemon e quindi node. 
 Dobbiamo quindi modificare il Dockerfile del server.
