@@ -115,7 +115,7 @@ def get_stored_animals():
 ***
 
 # Variabili d'ambiente
-Ora vogliamo evitare di inserire i dati sul db all'interno del nostro codice, ma passare i dati attraverso il docker compose come abbiamo fatto per il DB
+Ora vogliamo evitare di inserire i dati sulle credenziali per il db all'interno del nostro codice python, ma passare i dati attraverso il docker compose come abbiamo fatto per il DB
 
 [[https://user-images.githubusercontent.com/45386801/158434792-1fcaaa82-8839-4642-8e64-56902183527d.png | width=300px]]
 
