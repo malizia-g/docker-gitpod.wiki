@@ -1,4 +1,6 @@
 TODO:
+
 - DESCRIVERE come creare account ATLAS
 - DESCRIVERE come creare DB Redis
 - Descrivere come creare utente IAM
+- SETTARE ENCHRYPTED SECRET AWS_ACCESS_KEY and SECRET_ACCESS_KET
