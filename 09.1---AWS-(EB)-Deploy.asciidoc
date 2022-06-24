@@ -1,0 +1,4 @@
+TODO:
+- DESCRIVERE come creare account ATLAS
+- DESCRIVERE come creare DB Redis
+- Descrivere come creare utente IAM
