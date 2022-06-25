@@ -60,7 +60,7 @@ jobs:
           # relative path to the place where source code with Dockerfile is located
           context: ./client
           file: ./client/Dockerfile.prod
-          tags: ghcr.io/malizia-g/client-ci:latest
+          tags: ghcr.io/malizia-g/client-ci:0.0
           push: true
          
       #     # build on feature branches, push only on main branch
