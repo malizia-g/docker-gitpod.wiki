@@ -62,7 +62,7 @@ Nella shell dei comandi appena aperta Abilitare l'autenticazione a mongo db
 
 A questo punto entriamo nella shell dei comandi di mongo db (se hia perso il filo delle shell aperte guarda il disegno sotto)
 
-`> mongo shell`
+`> mongo sh`
 
 [[https://user-images.githubusercontent.com/45386801/158390249-a4c751e4-7c83-4564-b2f9-af83001739aa.png | width= 200 ]]
 
