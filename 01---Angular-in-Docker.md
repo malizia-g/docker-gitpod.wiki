@@ -14,14 +14,15 @@ WORKDIR '/app'
 #Copia e installa le dipendenze, se non ci sono cambiamenti docker recupera questa immagine dalla cache
 COPY ./package.json ./   
 RUN npm install
-RUN npm i -g @angular/cli@**SAME_LOCAL_ENV_VERSION**
+RUN npm i -g @angular/cli@**CLI_VERSION**
 #A questo punto copia il restante contenuto della cartella in cui si trova il docker file (.) nella working dierctory(.)
 COPY . .
 EXPOSE 4200
 CMD ["ng", "serve", "--host", "0.0.0.0", "--disable-host-check"]
 ```
 **NB**
-Modificare il numero della versione con il numero di versione che è installato o desiderate installare su Gitpod (in figura, ad esempio, si usa la 14)
+Modificare il numero della versione della angular CLI (**CLI_VERSION**) con il numero di versione  che è installato o desiderate installare su Gitpod (in figura, ad esempio, si usa la 14). 
+Questo perchè le dipendenze installate in locale e nel container devono essere compatibili tra loro
 
 <img width="304" alt="image" src="https://user-images.githubusercontent.com/45386801/211194051-56baf437-854f-4e9f-93bc-854852a7312f.png">
 
