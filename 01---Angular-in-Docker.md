@@ -20,6 +20,12 @@ COPY . .
 EXPOSE 4200
 CMD ["ng", "serve", "--host", "0.0.0.0", "--disable-host-check"]
 ```
+**NB**
+Modificare il numero della versione con il numero di versione che è installato o desiderate installare su Gitpod (in figura, ad esempio, si usa la 14)
+
+<img width="304" alt="image" src="https://user-images.githubusercontent.com/45386801/211194051-56baf437-854f-4e9f-93bc-854852a7312f.png">
+
+
 Ora costruiamo l'immagine: `docker build -t client .`
 
 e lanciamola `docker run -p 4200:4200 client`
