@@ -83,6 +83,15 @@ Secondo: Non dobbiamo più preoccuparci di chiamate cross origin, perchè sia l'
 
 <img width="516" alt="image" src="https://user-images.githubusercontent.com/45386801/174982512-c8555990-85c9-4dc6-8357-eb6b027f33b6.png">
 
+Terzo: Dato che l'app angular e l'app python dal punto di fista del browser hanno lo stesso URL, possiamo usare un percorso relativo per fare le richieste al server.
+
+<img width="504" alt="image" src="https://user-images.githubusercontent.com/45386801/219030858-4ee21841-ce44-4a30-9c52-bebbbd712b36.png">
+
+Infatti al percorso relativo (in giallo) verrà appaeso l'URL di Nginx (in verde)
+
+<img width="844" alt="image" src="https://user-images.githubusercontent.com/45386801/219031961-a44d90e0-e778-4a86-8814-8fc82e54d43f.png">
+
+
 - Avvia l'applicazione e verifica che funzioni. 
 - Apri un altro browser (ad esempio se usi Chrome per gitpod apri Edge).
 
