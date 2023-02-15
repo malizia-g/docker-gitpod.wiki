@@ -83,11 +83,6 @@ Secondo: Non dobbiamo più preoccuparci di chiamate cross origin, perchè sia l'
 
 <img width="516" alt="image" src="https://user-images.githubusercontent.com/45386801/174982512-c8555990-85c9-4dc6-8357-eb6b027f33b6.png">
 
-
-- Aggiorna il file animal.service.ts come segue: Ora non dobbiamo più preoccuparci dell'URL del server Python perchè verrà raggiunto attraverso Nginx (che ha lo stesso indirizzo dell'app Angular)
-
-<img width="473" alt="image" src="https://user-images.githubusercontent.com/45386801/174983812-56666f3e-0ff9-4ab0-b8fe-38a2ba634d0c.png">
-
 - Avvia l'applicazione e verifica che funzioni. 
 - Apri un altro browser (ad esempio se usi Chrome per gitpod apri Edge).
 
