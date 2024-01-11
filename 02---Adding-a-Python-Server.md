@@ -118,5 +118,5 @@ constructor(private http: HttpClient)
 </details>
 
 
-[Soluzione completa fino a qui](https://github.com/malizia-g/docker-gitpod/tree/angular-python)
+[Soluzione completa fino a qui](https://github.com/malizia-g/docker-gitpod/tree/02-angular-python)
 
