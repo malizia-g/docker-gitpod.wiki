@@ -175,6 +175,6 @@ Infine nel file animal.component.html mostriamo il cibo dato ad ogni animale
 
 Verifica che tutto funzioni. Se qualcosa non va, trovi il codice completo [qui](https://github.com/malizia-g/docker-gitpod/tree/06-Redis)
 
+
 ** NOTA: ** Ricorda che devi impostare l'URL su cui è in ascolto nginx tra le variabili d'ambiente di Angular
 ![immagine_2022-03-26_161637](https://user-images.githubusercontent.com/45386801/160245883-5aa5504e-790a-4f60-b954-cb10d5e952a1.png)
-
