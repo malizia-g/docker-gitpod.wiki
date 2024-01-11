@@ -57,8 +57,7 @@ Infine modifica l'app.component.html in modo che usi il componente appena creato
 Aggiungiamo l'immagine di redis al docker file e creiamo le variabili d'ambiente per la connessione (modifica tutte le parti selezionate),
 [Qui trovi il docker-compose file completo](https://gist.github.com/malizia-g/fb021c2721a55aecf8d5952601f23a2d), sotto un'immagine con le modifiche approtate
 
-[[https://user-images.githubusercontent.com/45386801/160232777-5a40093d-0eeb-4b10-88da-3ced66919a84.png | witdh = 350]]
-
+<img width="431" alt="update_img" src="https://github.com/malizia-g/docker-gitpod/assets/45386801/2f01f27c-9b53-4461-9303-76d66acf3d37">
 
 # Connettere il server Python a redis
 
