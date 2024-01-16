@@ -143,7 +143,7 @@ Inoltre entrando nell'azione puoi vedere il log di tutte le operazioni svolte
 
 ## Facciamo una push di tutti gli altri moduli del nostro progetto
  
-Ricorda che il nostro progetto è costituito da 5 differenti container, ma abbiamo usato i container di Redis(4), MongoDB(5) senza alcuna modifica. Per cui non ci resta che inviare su docker hub il container dell'applicazione Python (3) e l'immagine di Redis (1) configurato come reverse proxy.
+Ricorda che il nostro progetto è costituito da 5 differenti container, ma abbiamo usato i container di Redis(4), MongoDB(5) senza alcuna modifica. Per cui non ci resta che inviare su docker hub il container dell'applicazione Python (3) e l'immagine di Nginx(1) configurato come reverse proxy.
 
 <img width="322" alt="image" src="https://user-images.githubusercontent.com/45386801/174813347-893666d2-2951-4c18-a990-aca97a2f0311.png">
 
