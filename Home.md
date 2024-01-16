@@ -6,6 +6,7 @@ Questa esercitazione ha l'obiettivo di guidare nello sviluppo di un'aplicazione 
 * **Backend**: Python
 * **Frontend**: Angular
 * **Deploy**: Microsoft Azure
+* **CI/CD** : GitHub Actions
 
 L'applicazione così sviluppata può essere usata come punto di partenza per lo sviluppo di progetti complessi
 
