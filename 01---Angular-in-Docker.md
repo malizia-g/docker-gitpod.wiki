@@ -26,8 +26,13 @@ Questo perchè le dipendenze installate in locale e nel container devono essere 
 
 <img width="304" alt="image" src="https://user-images.githubusercontent.com/45386801/211194051-56baf437-854f-4e9f-93bc-854852a7312f.png">
 
+***
 
+### Rispondi alle seguenti domande
+1. Per quale ragione viene copiato prima il file package.json e fatto npm install e successivamente tutta la cartella dell'app? 
 Ora costruiamo l'immagine: `docker build -t client .`
+
+***
 
 e lanciamola `docker run -p 4200:4200 client`
 
