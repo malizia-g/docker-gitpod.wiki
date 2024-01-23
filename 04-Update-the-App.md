@@ -13,6 +13,9 @@ A questo punto vogliamo vedere anche sul client Angular le informazioni sugli an
 
 Componi il progetto con `docker-compose up`
 
+### Crea un nuovo servizio nell'app angular `ng g s animals`
+
+<!---
 Ora svolgi le seguenti operazioni
 
 1. Cerca l'id del container client `docker ps`
@@ -25,7 +28,7 @@ Apri un terminale in gitpod nella cartella app e consenti anche a vscode di acce
 (Ricorda che il file è stato creato dentro il container e per default non può essere modificato dall'esterno)
 
 ![immagine_2022-03-16_141144](https://user-images.githubusercontent.com/45386801/158597358-7b0e29f4-adb9-48cc-9d27-30d7266c063c.png)
-
+-->
 
 Modifica il file **animal.service.ts** come segue:
 
