@@ -77,11 +77,19 @@ Dobbiamo quindi modificare il Dockerfile del server.
 [Se hai problemi guarda qui](https://gist.github.com/malizia-g/973b878b703776a6aa56cc22028e4d82)
 
 # I due processi si parlano?
+* Avvia una Shell sul container del server
+`docker exec -it SERVER_ID sh `
+fai un ping al server (NB! non ci serve conoscere l'ip del server perchè docker crea automaticamente una rete tra tutti i servizi dello stesso docker-compose file. L'host-name di ogni servizio è lo stesso del servizi. In figura api-server)
+
+<img width="305" alt="image" src="https://github.com/malizia-g/docker-gitpod/assets/45386801/63c92d61-1411-4f9b-b7a2-75070854b5ec">
+
+
+# Fai una chiamata http da Angular al server
 Come al solito possiamo creare una chiamata asincrona da Angular verso il server Python a patto di abilitare le chiamate CORS
 
 * Per prima cosa aggiungi flask-cors all'elenco dei requirements di python
 * Crea una route '/simple_json' nel server python che ritorna un json a caso
-* Fai una chiamata dal client Angular e visualizza il risultato 
+* Fai una chiamata dal client Angular all'URL Gitpod del server Python e visualizza il risultato  (in questo caso non possiamo usare l'host name perchè sviluppando tramite gitpod siamo obbligati a usare https)
 
 
 <details>
