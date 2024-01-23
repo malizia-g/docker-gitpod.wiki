@@ -26,13 +26,7 @@ Questo perchè le dipendenze installate in locale e nel container devono essere 
 
 <img width="304" alt="image" src="https://user-images.githubusercontent.com/45386801/211194051-56baf437-854f-4e9f-93bc-854852a7312f.png">
 
-***
-
-### Rispondi alle seguenti domande
-1. Per quale ragione viene copiato prima il file package.json e fatto npm install e successivamente tutta la cartella dell'app? 
 Ora costruiamo l'immagine: `docker build -t client .`
-
-***
 
 e lanciamola `docker run -p 4200:4200 client`
 
@@ -76,9 +70,16 @@ Modifica l'app.component.html in modo da visualizzare un
 
 [[https://user-images.githubusercontent.com/45386801/157493705-f69523a9-bedd-4167-a07b-acf2c20c731a.png | width = 200px]]
 
-Assicurati di saper spiegare questa immagine
+***
+
+### Rispondi alle seguenti domande
+1. Per quale ragione viene copiato prima il file package.json e fatto npm install e successivamente tutta la cartella dell'app? 
+2. Per quale ragione la versione dell'Angular Cli tra sviluppo locale e container deve corrispondere?
+3. Assicurati di saper spiegare questa immagine
 ### Riporta sul quaderno la spiegazione dell'immagine
 
 [[https://user-images.githubusercontent.com/45386801/157495793-5d5f2dd9-c1e8-46e5-a385-bae21ab373d9.png | width=600px]]
+***
+
 
 
