@@ -144,6 +144,13 @@ def env():
 
 ***
 
+## Rispondi alle seguenti domande
+1. A cosa servono e come si dichiarano le variabili d'ambiente in un docker compose file?
+2. Quale libreria viene utilizzata in python per recuperare le variabili d'ambiente?
+3. Qule notazione viene usata in python per recuperare una specifica variabile d'ambiente?
+4. Come si cambia l'host-name di un container all'interno di una rete docker?
+5. A cosa serve il binded volume creato nel containe MongoDB?
+
 ## Esercizio
 
 Modifica il progetto python in modo che legga le configurazioni per MongoDB nelle variabili d'ambiente
