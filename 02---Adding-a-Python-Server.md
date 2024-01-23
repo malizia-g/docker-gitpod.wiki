@@ -125,6 +125,19 @@ constructor(private http: HttpClient)
 
 </details>
 
+***
+## Rispondi alle seguenti domande
+1. Quale immagine di partenza hai usato per Python (clausula FROM)
+2. Per quale ragione è possibile pigare un container tramite il suo nome?
+3. A cosa serve la clausula -it del comando exec?
+4. Per quale ragione non è possibile usare l'host name del server per fare una chiamata tra client e server all'interno della rete Docker
+***
+
 
 [Soluzione completa fino a qui](https://github.com/malizia-g/docker-gitpod/tree/02-angular-python)
+
+
+
+
+
 
