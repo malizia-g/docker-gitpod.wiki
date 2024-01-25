@@ -47,7 +47,7 @@ mongo-server:
     ports:
       - 27017:27017
 ```
-Verifica che i tre servizi vengano avviati dal comando `**docker-compose up**`
+Verifica che i tre servizi vengano avviati dal comando `docker compose up`
 
 ***
 
