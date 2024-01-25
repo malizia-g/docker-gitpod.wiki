@@ -77,7 +77,7 @@ Dobbiamo quindi modificare il Dockerfile del server.
 [Se hai problemi guarda qui](https://gist.github.com/malizia-g/973b878b703776a6aa56cc22028e4d82)
 
 # I due processi si parlano?
-* Avvia una Shell sul container del server
+* Avvia una Shell sul container del client
 `docker exec -it SERVER_ID sh `
 fai un ping al server (NB! non ci serve conoscere l'ip del server perchè docker crea automaticamente una rete tra tutti i servizi dello stesso docker-compose file. L'host-name di ogni servizio è lo stesso del servizi. In figura api-server)
 
