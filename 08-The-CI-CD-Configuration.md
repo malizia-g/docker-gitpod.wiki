@@ -36,36 +36,49 @@ jobs:
     name: Build Docker image and push to repositories
     # run only when code is compiling and tests are passing
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
 
     # steps to perform in job
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Login to Github Packages - ghcr.io
         uses: docker/login-action@v2
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.GHCR_PAT }}      
+          password: ${{ secrets.GITHUB_TOKEN }}  
 
-      #setup Docker build action
+      #setup Docker build actions
       - name: Set up Docker Buildx
         id: buildx
-        uses: docker/setup-buildx-action@v2
-
-      - name: Build image and push to GitHub Container Registry
-        uses: docker/build-push-action@v3
+        uses: docker/setup-buildx-action@v3
+      
+      - name: Build image client and push to Docker Hub and GitHub Container Registry
+        uses: docker/build-push-action@v5
         with:
           # relative path to the place where source code with Dockerfile is located
           context: ./client
           file: ./client/Dockerfile.prod
           tags: ghcr.io/malizia-g/client-ci:0.0
           push: true
+
+      - name: Build image server and push to Docker Hub and GitHub Container Registry
+        uses: docker/build-push-action@v5
+        with:
+          # relative path to the place where source code with Dockerfile is located
+          context: ./server
+          file: ./server/Dockerfile.prod
+          tags: ghcr.io/malizia-g/server-ci:0.0
+          push: true
          
       #     # build on feature branches, push only on main branch
       #     push: ${{ github.ref == 'refs/heads/main' }}
-
+      #
       - name: Image digest
         run: echo ${{ steps.docker_build.outputs.digest }}
 ```
@@ -113,20 +126,17 @@ Il quarto job è un'azione pubblica realizzata da Docker. Se volessimo esplicita
 Il nome delle immagini segue al aseguente convenzione CONTAINER_REGISTRY/USER/IMAGE:VERSION
 
 
-## Creare un access token e salvarlo come encrypted secret
+## Access token
 
-Prima di permettere alle Git Hub action di accedere a un container registry è necessario creare un access token su Git Hub. 
-Se usassimo un altro container register (tipo docker hub) dovremmo creare il token per quello specifico container registry.
+Per permettere di accedere al github container registry da un repository github è sufficiente usare le due variabili 
 
-- Ai seguenti link le istruzioni per creare il secret token e salvarlo come variabile d'ambiente su git hub.
+${{ github.actor }}
+${{ secrets.GITHUB_TOKEN }}  
 
-**Importante** : Nell'esempio di workflow riportato sopra il nome dell'encrypted secret è GHCR_PAT quindi usa lo stesso nome
-
-* https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token
-* https://docs.github.com/en/actions/security-guides/encrypted-secrets
+In caso si usasse un diverso container registry (es: docker hub) sarà necesserio memorizzare username e pwd in due secrets
 
 ### Fare un push sul branch di deploy
-A questo punto ( se hai creato il file del workflow, il codice token e l'encrypted secret)  puoi creare un nuovo branch e fare un push su di esso per lanciare l'action
+A questo punto  puoi creare un nuovo branch e fare un push su di esso per lanciare l'action
 
 - git checkout -b ci-deploy [Usa -b solo se il branch non è già stato creato]
 - git add .
