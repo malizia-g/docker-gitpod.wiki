@@ -114,14 +114,18 @@ Se controlli la console, dovresti trovare un errore come quello in figura
 Infatti in fase di sviluppo Angular apre una connessione websocket tra client e server per aggiornare automaticamente l'interfaccia web ogni volta che viene modificato il codice. 
 Ma ora tra il Browser e il server Angular c'è di mezzo Nginx. Quindi dobbiamo dire a Nginx di redirigere le richieste alla route /ws verso il server Angular
 
-Aggiungi la seguente location al file default.conf
+Modifica la seguente location nel file default.conf
 ```nginx
- location /ws{
-        proxy_pass http://client;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "Upgrade";
-    } 
+location / {
+    proxy_pass http://client;
+
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection 'upgrade';
+    proxy_set_header Host $host;
+
+    proxy_http_version 1.1;
+    proxy_cache_bypass $http_upgrade;
+}
 ```
 
 Ributta su tutto con `docker-compose up --build` e verifica di non avere più l'errore con websocket
