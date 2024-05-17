@@ -56,6 +56,10 @@ Analizziamo la configurazione di nginx
 
 [[https://user-images.githubusercontent.com/45386801/159511318-5aab385a-5d23-4a18-bc73-69dd2d315af5.png | width = 700px]]
 
+Modifichiamo il docker-compose.yml aggiungendo il servizio di nginx
+
+![image](https://github.com/malizia-g/docker-gitpod/assets/90761259/4a4df877-9aa8-4fa5-8651-55d7be781051)
+
 NOTA:
 Dobbiamo modificare il file docker-compose.yml perché 'server' è una parola chiave di nginx
 
